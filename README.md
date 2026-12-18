@@ -1,0 +1,146 @@
+# Flight Price EDA and Feature Engineering
+
+## Overview
+
+This project performs reproducible exploratory data analysis (EDA), data cleaning,
+visualization, and feature engineering on a real-world flight-price dataset.
+The analysis is designed to identify fare patterns, data-quality issues, and
+meaningful operational features without training a predictive model.
+
+## Dataset
+
+- **Source:** [Kaggle Flight Price Prediction](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction)
+- **Original file:** `flight_price.csv`
+- **Format:** CSV
+- **Original dimensions:** 300,153 rows x 12 columns
+- **Domain:** Indian domestic flight fares
+- **Purpose:** Understand how airline, route, class, stops, duration, departure
+  period, and booking horizon relate to ticket price.
+
+The original CSV is included in this repository. The `Unnamed: 0` column is a
+redundant row index and is removed during cleaning.
+
+## Repository Contents
+
+- `eda_feature_engineering.py` - complete reproducible analysis script
+- `flight_price.csv` - original dataset
+- `flight_price_processed.csv` - cleaned dataset with engineered features
+- `eda_summary.txt` - generated dimensions, validation, and observations
+- `figures/` - generated EDA visualizations
+- `requirements.txt` - Python dependencies
+
+## Run Instructions
+
+```powershell
+python -m pip install -r requirements.txt
+python eda_feature_engineering.py
+```
+
+The script reads `flight_price.csv`, writes `flight_price_processed.csv`, creates
+the figures, and writes `eda_summary.txt`.
+
+## Methodology
+
+### 1. Dataset understanding
+
+The dataset contains flight-level records. Important fields include airline,
+flight number, source/destination city, departure/arrival period, stop count,
+travel class, duration in hours, days left before departure, and ticket price.
+
+### 2. Data quality and cleaning
+
+- Confirmed zero missing values.
+- Confirmed zero exact duplicate rows.
+- Removed the redundant `Unnamed: 0` index column.
+- Trimmed categorical text and standardized underscores to spaces.
+- Lowercased stop labels.
+- Checked duration, days-left, and price for invalid non-positive or out-of-range
+  values.
+- Checked categorical values against the expected time-period and stop sets.
+- Removed invalid rows if present and dropped exact duplicates after cleaning.
+
+No missing values or duplicates were found in the supplied file. Price outliers
+were retained because they correspond to plausible business-class fares rather
+than clear data-entry errors.
+
+### 3. Exploratory analysis
+
+The script produces:
+
+- Price histogram
+- Price by travel class box plot
+- Duration versus price scatter plot
+- Average fare by airline
+- Median fare by days left
+- Price by stop count
+- Numeric correlation heatmap
+- Top routes by median fare
+
+### 4. Feature engineering
+
+The script creates 24 validated, target-independent features:
+
+| Feature | Logic and relevance |
+|---|---|
+| `route` | Concatenates source and destination cities. |
+| `route_airline` | Combines route and airline for route-specific airline analysis. |
+| `route_class` | Combines route and class for segment-level analysis. |
+| `flight_prefix` | Extracts airline code from the flight number. |
+| `route_frequency` | Counts records for each route. |
+| `airline_frequency` | Counts records for each airline. |
+| `flight_frequency` | Counts observations for each flight number. |
+| `route_airline_frequency` | Counts route-airline combinations. |
+| `route_class_frequency` | Counts route-class combinations. |
+| `source_frequency` | Counts departures from each source city. |
+| `destination_frequency` | Counts arrivals at each destination city. |
+| `stops_numeric` | Converts zero/one/two-or-more stops to 0/1/2. |
+| `is_nonstop` | Binary indicator for zero-stop flights. |
+| `has_multiple_stops` | Binary indicator for two or more stops. |
+| `duration_per_stop` | Normalizes duration by number of stop opportunities. |
+| `duration_bin` | Groups duration into operational ranges. |
+| `days_left_bin` | Groups booking horizon into useful ranges. |
+| `booking_urgency` | Labels urgent, soon, and planned bookings. |
+| `departure_time_order` | Converts departure period to an ordered numeric code. |
+| `arrival_time_order` | Converts arrival period to an ordered numeric code. |
+| `same_time_period` | Indicates matching departure and arrival periods. |
+| `is_business_class` | Binary business-class indicator. |
+| `is_long_flight` | Binary flag for flights of at least 10 hours. |
+| `is_short_flight` | Binary flag for flights of at most 3 hours. |
+
+The features are target-independent: none uses `price` to calculate a feature.
+Therefore, they do not introduce target leakage if used in a future predictive
+pipeline. Frequency features are computed from the full dataset; if used for
+modeling, frequencies should ideally be learned from training data only.
+
+## Key Findings
+
+The exact values generated by the script are stored in `eda_summary.txt`.
+The main findings are:
+
+1. The dataset is large and structurally complete.
+2. Fare distribution is strongly right-skewed.
+3. Business-class fares are substantially higher than Economy fares.
+4. Duration has a positive relationship with fare.
+5. Fare tends to decrease as the booking horizon increases.
+6. Airlines differ materially in average fare.
+7. Stop count affects fare distribution.
+8. Urgent bookings have a higher median fare than planned bookings.
+9. Certain routes have notably higher median fares.
+10. Airline and departure-period frequencies reveal the dataset's dominant
+   operating patterns.
+
+## Assumptions and Limitations
+
+- The CSV is a snapshot and does not contain a date column, so calendar-season
+  and weekday features cannot be created.
+- `duration` is represented in decimal hours.
+- The supplied dataset is already cleaned, so cleaning changes are limited.
+- The analysis describes observed patterns and does not establish causation.
+- Frequency features may be dataset-dependent and should be recalculated from
+  training data in a predictive workflow.
+
+## Final Dimensions
+
+The original dataset has 300,153 rows and 12 columns. The cleaned/processed
+dataset has 300,153 rows and 35 columns: 11 base fields plus 24 engineered
+fields. The exact generated shape is recorded in `eda_summary.txt`.

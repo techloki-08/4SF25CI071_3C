@@ -1,0 +1,40 @@
+FLIGHT PRICE EDA AND FEATURE ENGINEERING SUMMARY
+
+Original shape: (300153, 12)
+Original missing values: 0
+Original duplicate rows: 0
+Invalid rows removed: 0
+Duplicate rows removed after validation: 0
+Cleaned shape: (300153, 11)
+Final shape: (300153, 35)
+Engineered feature count: 24
+Missing engineered values: 0
+Original memory usage (MB): 136.81
+Cleaned memory usage (MB): 134.52
+
+KEY OBSERVATIONS
+1. The dataset contains 300,153 valid rows and 35 columns after cleaning.
+2. Median fare is INR 7,425, while mean fare is INR 20,890, showing a right-skewed distribution.
+3. Business median fare (INR 53,164) is about 9.2x Economy median fare (INR 5,772).
+4. Duration and price have a correlation of 0.204; longer flights tend to cost more, but duration explains only part of the fare.
+5. Days left and price have a correlation of -0.092; fares generally decline as the booking horizon grows.
+6. AirAsia has the lowest average fare, while Vistara has the highest average fare.
+7. Non-stop median fare is INR 4,499, compared with INR 7,959 for one-stop flights.
+8. Urgent bookings (7 days or fewer) have a median fare of INR 13,944, versus INR 6,015 for bookings 31 days or more ahead.
+9. Chennai to Bangalore has the highest route median fare at INR 10,469.
+10. Vistara is the most frequent airline (127,859 rows), and Morning is the most common departure period.
+
+ENGINEERED FEATURE DEFINITIONS
+route: source city to destination city.
+route_airline / route_class: route combined with airline or class.
+flight_prefix: airline code extracted from flight number.
+route_frequency / airline_frequency / flight_frequency: occurrence counts.
+route_airline_frequency / route_class_frequency: combined-group counts.
+source_frequency / destination_frequency: city occurrence counts.
+stops_numeric: zero=0, one=1, two_or_more=2.
+is_nonstop / has_multiple_stops: binary stop indicators.
+duration_per_stop: duration divided by stops plus one.
+duration_bin / days_left_bin / booking_urgency: meaningful binnings.
+departure_time_order / arrival_time_order: ordered time-period codes.
+same_time_period: departure and arrival period match.
+is_business_class / is_long_flight / is_short_flight: binary domain flags.
