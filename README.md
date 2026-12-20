@@ -4,7 +4,7 @@
 
 This repository contains a complete, reproducible EDA and feature-engineering
 assignment for a real-world credit-card fraud dataset. The work is implemented
-in `milestone_2.ipynb`, which follows the assignment's five required tasks:
+in `milestone_2_4SF25CI071_3C.ipynb`, which follows the assignment's five required tasks:
 
 1. Dataset selection and understanding
 2. Data-quality assessment and cleaning
@@ -31,11 +31,10 @@ when pushed to GitHub.
 
 ## Repository Contents
 
-- `milestone_2.ipynb` - complete 24-cell notebook with task headings and code
+- `milestone_2_4SF25CI071_3C.ipynb` - complete 24-cell notebook with task headings and code
 - `fraudTest.csv` - original dataset used by the notebook
 - `fraud_detection_milestone_2/fraudTest_cleaned_engineered.csv` - processed
   privacy-reduced dataset with 23 engineered features
-- `fraud_detection_milestone_2/README.md` - additional project documentation
 - `requirements.txt` - Python dependencies
 
 ## Run Instructions
@@ -46,7 +45,7 @@ From the repository root:
 python -m pip install -r requirements.txt
 ```
 
-Open `milestone_2.ipynb` in VS Code or Jupyter and run all cells in order.
+Open `milestone_2_4SF25CI071_3C.ipynb` in VS Code or Jupyter and run all cells in order.
 The notebook downloads the dataset with `kagglehub` when `fraudTest.csv` is not
 already present. It then:
 
